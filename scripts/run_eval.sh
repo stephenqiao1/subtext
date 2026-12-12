@@ -26,6 +26,9 @@ MODEL_NAME="F5TTS_v1_Base"
 # CKPTSTEP only names the result folder; it must not be 1250000.
 CKPTSTEP="${CKPTSTEP:-1250000}"
 CKPT_SRC="${CKPT_SRC:-}"
+# Which scores to compute. "wer" alone leaves out voice match (SIM-o), for when
+# its speaker model cannot be downloaded.
+METRICS="${METRICS:-wer sim}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 F5_DIR="$ROOT/external/F5-TTS"
@@ -62,7 +65,7 @@ if [ ! -d "$LS_PATH" ]; then
 fi
 
 # 3. Speaker-similarity model.
-if [ ! -f "$WAVLM_DIR/wavlm_large_finetune.pth" ]; then
+if [[ " $METRICS " == *" sim "* ]] && [ ! -f "$WAVLM_DIR/wavlm_large_finetune.pth" ]; then
   mkdir -p "$WAVLM_DIR"
   gdown "$WAVLM_GDRIVE_ID" -O "$WAVLM_DIR/wavlm_large_finetune.pth"
 fi
@@ -102,6 +105,9 @@ fi
 GEN_DIR="results/${MODEL_NAME}_${CKPTSTEP}/ls_pc_test_clean/seed${SEED}_euler_nfe32_vocos_ss-1_cfg2.0_speed1.0"
 #    A leftover folder with every clip in it means generation finished but
 #    scoring failed last time: reuse it instead of generating again.
+#    Clips from a finished run of this mode are reused too, so a score that
+#    was left out can be added later without generating again.
+if [ ! -d "$GEN_DIR" ] && [ -d "${GEN_DIR}_${MODE}" ]; then mv "${GEN_DIR}_${MODE}" "$GEN_DIR"; fi
 N_WANT="$(wc -l < "$LIST")"
 N_HAVE=0
 if [ -d "$GEN_DIR" ]; then N_HAVE="$(find "$GEN_DIR" -name '*.wav' | wc -l)"; fi
@@ -116,8 +122,9 @@ fi
 NVIDIA_LIBS="$(python -c "import nvidia.cudnn, nvidia.cublas, os; print(os.path.join(list(nvidia.cudnn.__path__)[0], 'lib') + ':' + os.path.join(list(nvidia.cublas.__path__)[0], 'lib'))")"
 export LD_LIBRARY_PATH="$NVIDIA_LIBS:${LD_LIBRARY_PATH:-}"
 
-python src/f5_tts/eval/eval_librispeech_test_clean.py -e wer -g "$GEN_DIR" -n "$GPUS" -p "$LS_PATH" | tee "$GEN_DIR/_wer_summary.txt"
-python src/f5_tts/eval/eval_librispeech_test_clean.py -e sim -g "$GEN_DIR" -n "$GPUS" -p "$LS_PATH" | tee "$GEN_DIR/_sim_summary.txt"
+for m in $METRICS; do
+  python src/f5_tts/eval/eval_librispeech_test_clean.py -e "$m" -g "$GEN_DIR" -n "$GPUS" -p "$LS_PATH" | tee "$GEN_DIR/_${m}_summary.txt"
+done
 
 # 6. Keep subset and full results apart.
 FINAL_DIR="${GEN_DIR}_${MODE}"
@@ -125,5 +132,5 @@ rm -rf "$FINAL_DIR"
 mv "$GEN_DIR" "$FINAL_DIR"
 
 echo
-echo "Mode: $MODE | seed: $SEED | results in $F5_DIR/$FINAL_DIR"
+echo "Mode: $MODE | seed: $SEED | scores: $METRICS | results in $F5_DIR/$FINAL_DIR"
 echo "Targets: WER 2.42% / SIM-o 0.66 (paper) or about 2.0% / 0.68 (v1 checkpoint)."

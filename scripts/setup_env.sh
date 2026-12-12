@@ -6,6 +6,9 @@ set -euo pipefail
 
 ENV_NAME="${ENV_NAME:-subtext}"
 F5_REPO="${F5_REPO:-https://github.com/stephenqiao1/F5-TTS.git}"
+# The commit the baseline was reproduced on. Newer code changes inference and
+# training details, so move this only together with a fresh baseline run.
+F5_COMMIT="${F5_COMMIT:-600e5fd}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if ! command -v conda >/dev/null 2>&1; then
@@ -39,7 +42,9 @@ fi
 mkdir -p "$ROOT/external"
 if [ ! -d "$ROOT/external/F5-TTS/.git" ]; then
   git clone "$F5_REPO" "$ROOT/external/F5-TTS"
+  git -C "$ROOT/external/F5-TTS" checkout -q "$F5_COMMIT"
 fi
+echo "F5-TTS at commit $(git -C "$ROOT/external/F5-TTS" rev-parse --short HEAD) (pinned: $F5_COMMIT)"
 pip install -e "$ROOT/external/F5-TTS"
 
 python - <<'PY'

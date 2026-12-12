@@ -197,3 +197,21 @@ Think: a small steady drift down, alongside the small rise in word errors.
 Not a collapse. Step 1's picture is unchanged: intact, no measured movement
 toward conversation.
 Next: unchanged. Stephen listens, then decide how to rerun step 1.
+
+## 2026-12-12 (later): Stephen listened to step 1
+Ran: nothing. Stephen listened to `first20/` and to clips from
+`counted_fillers/`.
+Result:
+- original against fine-tuned: between "the same" and "more conversational,
+  same words";
+- two real clips flagged by the recogniser but unmarked in the dataset both
+  contain a filler;
+- the fillers the recogniser counted in model clips are real.
+Think: the control moved the model a little, which fits a learning rate
+that was too low more than layers that cannot move it. The original F5-TTS
+already produces some fillers by itself (about 0.24 a minute by the
+recogniser). The dataset's filler marks under-count, so the "hidden answer
+key" is weaker than assumed; the recogniser's count may be the better
+reference, but only a handful of clips have been checked by ear.
+Next: decide between a second control run at a higher learning rate (same
+layers) and going straight to step 2.

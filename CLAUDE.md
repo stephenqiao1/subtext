@@ -103,6 +103,11 @@ Interspeech 2027 (reported deadline 9 February 2027, unconfirmed) is a stretch.
   delivery; only part-0001 has passed its checksum (2026-12-12). The provider deletes its own copy on
   26 December 2026. Download with
   `S3_PREFIX=s3://subtext-openyap-asd/open-yap-1k_2026-11-25_flac_4cd3fa4e_ee9b709f`.
+- How incomplete Open Yap's filler marks are. On 2026-12-12 Stephen heard
+  fillers in two real clips that carry no mark. A speech recogniser counts
+  about three times as many fillers as the marks (1.06 against 0.33 per
+  minute on 279 held-out clips). The marks are the planned answer key for
+  placement scoring, so this needs a proper check.
 - Whether training only the step-signal layers (`step_path`) can move the
   model at all. The first control run (2026-12-12) left fillers and speaking
   rate unchanged. See `docs/stage4.md`.

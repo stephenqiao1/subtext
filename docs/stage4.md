@@ -66,7 +66,8 @@ far more than the hour a download takes.
 - [x] 1. Control: fine-tune plain F5-TTS on a small slice (about 10 hours of
       clips, one part of 79), nothing added. Check the baseline score has not
       collapsed and listen: does it start producing fillers by itself?
-      Ran 2026-12-12, result below. Still open: Stephen has not listened yet.
+      Ran 2026-12-12, result below. Stephen listened: a slight shift toward
+      conversation, not a clear one.
 - [ ] 2. Add the slow code (one per clip) and fine-tune on the same slice.
 - [ ] 3. Gate: same text and voice sample, swap the slow code. Does the feel
       change? If yes, go to the fast code. If no, fix or shrink the question.
@@ -138,6 +139,18 @@ layers act the same on every frame), but it could also be too small a
 learning rate or too short a run. Listening comes first: if the fine-tuned
 clips sound the same as the original, widen the train set or raise the
 learning rate and rerun step 1 before step 2.
+
+Listening (Stephen, 2026-12-12):
+
+- Original against fine-tuned: somewhere between "the same" and "more
+  conversational, same words". A slight shift, not a clear one.
+- Two real clips the recogniser flagged and the dataset did not mark
+  (`conv_fbc08ed87ede_a_0024`, `conv_b78b7eeb819e_a_0022`): both contain a
+  filler. So the dataset's filler marks miss real fillers, at least
+  sometimes. Two clips only.
+- Model clips where the recogniser counted a filler: the fillers are real.
+  So the original F5-TTS already adds a filler now and then with none in the
+  script, and fine-tuning did not change how often.
 
 To listen (on the Mac, not in git): `data/step1_control/step1_listen/`.
 `first20/` holds the same 20 scripts as `real/`, `original_f5/` and

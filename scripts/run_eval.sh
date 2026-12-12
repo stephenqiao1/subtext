@@ -21,7 +21,11 @@ SUBSET_N="${SUBSET_N:-200}"
 SEED="${SEED:-0}"
 GPUS="${GPUS:-[0]}"
 MODEL_NAME="F5TTS_v1_Base"
-CKPTSTEP=1250000
+# To score a fine-tuned checkpoint instead of the released one:
+#   CKPTSTEP=800 CKPT_SRC=/path/to/model_800.pt bash scripts/run_eval.sh subset
+# CKPTSTEP only names the result folder; it must not be 1250000.
+CKPTSTEP="${CKPTSTEP:-1250000}"
+CKPT_SRC="${CKPT_SRC:-}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 F5_DIR="$ROOT/external/F5-TTS"
@@ -66,7 +70,12 @@ fi
 # 3b. The eval code wants the model at ckpts/<name>/model_<step>.safetensors,
 #     not in the Hugging Face cache where the smoke test puts it. Link it.
 CKPT_FILE="ckpts/$MODEL_NAME/model_$CKPTSTEP.safetensors"
-if [ ! -e "$CKPT_FILE" ]; then
+if [ -n "$CKPT_SRC" ]; then
+  [ "$CKPTSTEP" != 1250000 ] || { echo "Set CKPTSTEP to the fine-tune update number." >&2; exit 1; }
+  [ -f "$CKPT_SRC" ] || { echo "No checkpoint at $CKPT_SRC" >&2; exit 1; }
+  mkdir -p "ckpts/$MODEL_NAME"
+  ln -sfn "$(cd "$(dirname "$CKPT_SRC")" && pwd)/$(basename "$CKPT_SRC")" "ckpts/$MODEL_NAME/model_$CKPTSTEP.pt"
+elif [ ! -e "$CKPT_FILE" ]; then
   mkdir -p "ckpts/$MODEL_NAME"
   CACHED="$(python -c "from huggingface_hub import hf_hub_download as d; print(d('SWivid/F5-TTS', '$MODEL_NAME/model_$CKPTSTEP.safetensors'))")"
   ln -s "$CACHED" "$CKPT_FILE"

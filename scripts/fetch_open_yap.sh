@@ -6,6 +6,8 @@
 #     -> writes data/open-yap-1k/links.txt: one temporary download link per
 #        file. Links stop working after 7 days. Treat the file as a secret
 #        (anyone holding it can download the dataset); it is git-ignored.
+#     PARTS="0001" makes links for those parts only (plus the checksum list).
+#     S3_PREFIX=s3://<bucket>/<folder> reads from another copy of the delivery.
 #   Then copy links.txt to the rented machine (scp or rsync).
 #
 # Step 2, on the rented machine (no AWS keys needed):
@@ -35,7 +37,11 @@ links)
   [ -n "$REGION" ] || { echo "Could not find the bucket's region." >&2; exit 1; }
   SUMS="$(aws s3 cp --only-show-errors "$S3_PREFIX/SHA256SUMS" -)"
   : > "$OUT"
-  for f in SHA256SUMS $(echo "$SUMS" | awk '{print $2}'); do
+  FILES="$(echo "$SUMS" | awk '{print $2}')"
+  if [ -n "${PARTS:-}" ]; then
+    FILES="$(for p in $PARTS; do echo "part-$p.tar"; done)"
+  fi
+  for f in SHA256SUMS $FILES; do
     printf '%s\t%s\n' "$f" "$(aws s3 presign --region "$REGION" --expires-in "$EXPIRES" "$S3_PREFIX/$f")" >> "$OUT"
   done
   chmod 600 "$OUT"

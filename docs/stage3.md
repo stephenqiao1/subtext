@@ -1,5 +1,7 @@
 # Stage 3: rerun a baseline
 
+**Passed 2026-11-27.** All checklist items done; result table below.
+
 Goal: F5-TTS running on your machine and matching one number from its paper.
 Until that works, no result from your own changes can be trusted.
 
@@ -9,7 +11,7 @@ Until that works, no result from your own changes can be trusted.
 - [x] 2. Fork [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS) on GitHub. Done 2026-11-27: [stephenqiao1/F5-TTS](https://github.com/stephenqiao1/F5-TTS).
 - [x] 3. Rent a GPU (24 GB is enough for inference and small fine-tunes). Used one RTX 3090 on vast.ai.
 - [x] 4. Run `bash scripts/setup_env.sh` (set `F5_REPO` to your fork first). Run on the Mac and on the vast.ai GPU machine 2026-11-25 (from the upstream repo, before the fork existed).
-- [ ] 5. Run `bash scripts/smoke_test.sh` and listen to the clip. Clip generated 2026-11-25 at `external/F5-TTS/tests/infer_cli_basic.wav`; Stephen still to listen.
+- [x] 5. Run `bash scripts/smoke_test.sh` and listen to the clip. Clip generated 2026-11-25; Stephen listened 2026-11-27: sounds good.
 - [x] 6. Reproduce one number from the paper (below).
 - [x] 7. Write the result in `LOG.md`.
 

@@ -61,8 +61,8 @@ See `docs/data.md`. Key points:
 ## Plan and current stage
 
 Six stages: question, reading, baseline, tiny experiment, scale up, write.
-Stages 1 and 2 are done. **Stage 3 (baseline) is current**: see
-`docs/stage3.md`. The README status table is the source of truth; update it
+Stages 1 to 3 are done (baseline reproduced, see `docs/stage3.md`).
+**Stage 4 (tiny experiment) is current**: see `docs/stage4.md`. The README status table is the source of truth; update it
 when a stage changes.
 
 12-week build order after the baseline: slow code (does swapping it change the
@@ -98,8 +98,11 @@ Interspeech 2027 (reported deadline 9 February 2027, unconfirmed) is a stretch.
 - Whether laughs, coughs or breaths are marked anywhere in Open Yap 1K. In
   the one part checked (21 of 1,602 conversations) only fillers are marked.
   Count token types over all parts on the first full download.
-- What happens to Open Yap 1K after 26 December 2026, when the provider
-  deletes the delivery from S3. No private copy exists yet.
+- Whether the private copy of Open Yap 1K (S3 bucket `subtext-openyap-asd`,
+  made 2026-11-27) is intact. File names and sizes match the provider's
+  delivery; checksums are unchecked. The provider deletes its own copy on
+  26 December 2026. Download with
+  `S3_PREFIX=s3://subtext-openyap-asd/open-yap-1k_2026-11-25_flac_4cd3fa4e_ee9b709f`.
 - Fine-tuning F5-TTS has not been tried.
 
 Answered (2026-11-25):

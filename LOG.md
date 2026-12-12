@@ -107,3 +107,36 @@ Not tested: either new script on a rented machine or on the full set;
 fine-tuning.
 Next: decide what to do about the 26 December deletion. Then stage 4 step 0
 in `docs/stage4.md`: full download, count token types over all parts.
+
+## 2026-12-12
+Ran: on the Mac, read-only AWS listing commands. Compared our bucket
+`subtext-openyap-asd` with the provider's delivery.
+Result: a private copy of Open Yap 1K exists (copied 2026-11-27, not logged
+then). 81 files, 148.4 GiB, every name and size matches the provider's list,
+including `SHA256SUMS` and `_COMPLETE`. Public access is blocked. Standard
+storage, about $3.40 a month.
+Think: the 26 December deletion is no longer a threat to the data, as long as
+the copy is intact. Sizes matching is strong but not proof.
+Not tested: file contents against `SHA256SUMS`; `fetch_open_yap.sh` pointed
+at our bucket.
+Next: stage 4 step 0 from our bucket before 26 December (the download checks
+the checksums). Confirm the Data Use Agreement allows keeping a copy.
+
+## 2026-12-12 (later): baseline folder
+Ran: wrote `baseline/run.sh` (chains speed check, `setup_env.sh`,
+`smoke_test.sh`, `run_eval.sh`) and `baseline/README.md`. Ran
+`bash baseline/run.sh subset` on the Mac.
+Result: Hugging Face speed about 8 MB/s, setup OK, test clip generated, clean
+stop before scoring (no NVIDIA GPU). 72 seconds.
+Not tested: `run.sh` on a rented machine (conda install, scoring, copying
+summaries). No new baseline number; 2.13% / 0.674 from 2026-11-25 stands.
+Next: unchanged. Stage 4 step 0 from our bucket before 26 December.
+
+## 2026-12-12 (later): step 0 skipped
+Decided (Stephen): skip stage 4 step 0, the full download and token-type
+count. Nothing ran.
+Think: step 1 needs about 10 hours of clips, which is one part (2 GiB), so
+the full 148 GiB is not needed yet. Left open: whether laughs or breaths are
+marked anywhere, and whether our S3 copy matches the checksums. After
+26 December a bad file can no longer be re-copied from the provider.
+Next: stage 4 step 1, control fine-tune of plain F5-TTS on one part.

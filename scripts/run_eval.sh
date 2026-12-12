@@ -37,6 +37,8 @@ LIST="data/librispeech_pc_test_clean_cross_sentence.lst"
 WAVLM_DIR="$ROOT/external/checkpoints/UniSpeech"
 # Google Drive file id from the F5-TTS evaluation guide.
 WAVLM_GDRIVE_ID="1-aE1NfzpRCLxA4GUxX9ITI3F9LlbtEGP"
+WAVLM_HF_URL="https://huggingface.co/bezzam/wavlm_large_finetune_seed_tts_eval/resolve/main/wavlm_large_finetune.pth"
+WAVLM_SHA256="51f07e3b94d9e0262a6a675ef5a087be3dd09e8c62e9d886827f44f82fe7f94b"
 
 case "$MODE" in subset|full) ;; *) echo "Usage: $0 [subset|full]" >&2; exit 1 ;; esac
 if ! command -v nvidia-smi >/dev/null 2>&1; then
@@ -67,7 +69,17 @@ fi
 # 3. Speaker-similarity model.
 if [[ " $METRICS " == *" sim "* ]] && [ ! -f "$WAVLM_DIR/wavlm_large_finetune.pth" ]; then
   mkdir -p "$WAVLM_DIR"
-  gdown "$WAVLM_GDRIVE_ID" -O "$WAVLM_DIR/wavlm_large_finetune.pth"
+  # Google Drive often refuses ("too many users have downloaded this file").
+  # Fallback: a Hugging Face copy (approved by Stephen 2026-12-12). Two
+  # unrelated copies there carry this fingerprint; it has not been compared
+  # with the Google Drive file itself. The check is the baseline voice-match
+  # score coming out the same as before.
+  if ! gdown "$WAVLM_GDRIVE_ID" -O "$WAVLM_DIR/wavlm_large_finetune.pth"; then
+    echo "Google Drive refused. Using the Hugging Face copy."
+    rm -f "$WAVLM_DIR/wavlm_large_finetune.pth"
+    wget -q --show-progress -O "$WAVLM_DIR/wavlm_large_finetune.pth" "$WAVLM_HF_URL"
+    echo "$WAVLM_SHA256  $WAVLM_DIR/wavlm_large_finetune.pth" | sha256sum -c -
+  fi
 fi
 
 # 3b. The eval code wants the model at ckpts/<name>/model_<step>.safetensors,

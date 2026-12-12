@@ -109,8 +109,10 @@ Interspeech 2027 (reported deadline 9 February 2027, unconfirmed) is a stretch.
   minute on 279 held-out clips). The marks are the planned answer key for
   placement scoring, so this needs a proper check.
 - Whether training only the step-signal layers (`step_path`) can move the
-  model at all. The first control run (2026-12-12) left fillers and speaking
-  rate unchanged. See `docs/stage4.md`.
+  model at all. Two control runs (2026-12-12, learning rates 1e-5 and 5e-5)
+  left fillers and speaking rate unchanged. But F5-TTS fixes each clip's
+  length from character counts before generating, so that check leaves
+  little room for either to change. See `docs/stage4.md`.
 
 Answered (2026-11-25):
 

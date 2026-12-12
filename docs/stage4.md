@@ -157,6 +157,45 @@ To listen (on the Mac, not in git): `data/step1_control/step1_listen/`.
 `fine_tuned/`, plus the four voice samples. `counted_fillers/` holds every
 clip where the recogniser counted a filler.
 
+## Step 1b result (2026-12-12): same run, learning rate 5e-5
+
+One thing changed from step 1: learning rate 1e-5 to 5e-5. Same layers
+(`step_path`), data, split, 20 passes, seed, F5-TTS commit. Run name
+`step1b_lr5e5`. Files: `results/stage4_step1b/`.
+
+| | Before | Step 1 (1e-5) | Step 1b (5e-5) |
+|---|---|---|---|
+| Trained layers moved | 0 | 3.5% | 9.2% |
+| Word errors, 200 utterances | 2.27% | 2.48% | 2.59% (2.33% to 2.66% over five checkpoints) |
+| Voice match | 0.675 | 0.667 | 0.664 |
+| Fillers per minute, 279 held-out scripts | 0.24 | 0.24 | 0.24 |
+| Clips with a counted filler | 10 | 10 | 10 |
+| Words per second | 2.92 | 2.93 | 2.93 |
+| Mean loss per pass | | 0.66 to 0.69 | 0.66 to 0.68 |
+
+Check A at updates 1,704 to 8,520: word errors 2.36, 2.66, 2.33, 2.45,
+2.59%; voice match 0.675, 0.667, 0.666, 0.664, 0.664. Frozen weights changed
+by exactly zero; averaging counter read 8,520.
+
+Reading:
+
+- The model is still intact, and it moved 2.6 times further than in step 1.
+- The filler count did not move at all. The three models put their 10
+  fillers in mostly different clips (step 1b shares 2 clips with the
+  original, 4 with step 1, 1 with both), and only 74 of 279 transcripts are
+  identical to the original's, so the outputs do differ. The total is the
+  same by coincidence or because something holds it there.
+- Something does hold speaking rate there: F5-TTS fixes each clip's length
+  before it generates, from the voice sample's length and the two texts'
+  character counts (`utils_infer.py` line 498). All three models produced
+  2,459 s for the 279 scripts. So words per second cannot change in this
+  test, and an added filler has to steal time from the scripted words. That
+  limits how many fillers any fine-tune can add under this check. Read in
+  the code, and matches the equal totals; not tested by changing the length.
+- Not yet listened to. Clips: `first20/fine_tuned_lr5e5/` and
+  `counted_fillers/fine_tuned_lr5e5/` under
+  `data/step1_control/step1_listen/`.
+
 ## Rules that apply here
 
 - Audio, clips, links files and checkpoints stay out of git (`data/`,

@@ -215,3 +215,24 @@ key" is weaker than assumed; the recogniser's count may be the better
 reference, but only a handful of clips have been checked by ear.
 Next: decide between a second control run at a higher learning rate (same
 layers) and going straight to step 2.
+
+## 2026-12-12 (late): step 1b, control at learning rate 5e-5
+Ran: on the same rented RTX 3090, `finetune_frozen.py` with one change from
+step 1 (learning rate 5e-5, was 1e-5), run `step1b_lr5e5`, 8,520 updates.
+Then Check A (word errors and voice match) at five checkpoints and Check B
+(279 held-out scripts) on the last. Check A result folders were labelled
+51704 to 58520 so they could not reuse step 1's clips.
+Result: trained layers moved 9.2% (step 1: 3.5%). Word errors 2.59% at the
+end (2.33% to 2.66% on the way), voice match 0.664. Fillers 10 in 41 min,
+0.24 a minute, the same as the original and step 1. Words per second 2.93.
+Loss flat. Small files in `results/stage4_step1b/`; clips and the trained
+layers on the Mac under `data/step1_control/`.
+Think: a higher learning rate moves the weights but not the filler count.
+Found while checking why speaking rate never changes: F5-TTS sets each
+clip's length from character counts before generating, so all three models
+made exactly 2,459 s of audio. The check as built leaves little room for
+extra fillers or a different pace. Check B may be measuring the length rule
+more than the model.
+Next: Stephen listens to the 5e-5 clips. Then decide: step 2, or first
+change Check B so length is not fixed by the script (for example give each
+clip the real clip's length).

@@ -1,0 +1,6 @@
+update 1250000 SIM: 0.67515
+update 1704 SIM: 0.67832
+update 3408 SIM: 0.67271
+update 5112 SIM: 0.66986
+update 6816 SIM: 0.66679
+update 8520 SIM: 0.66679

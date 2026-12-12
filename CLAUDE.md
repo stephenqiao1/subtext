@@ -100,15 +100,12 @@ Interspeech 2027 (reported deadline 9 February 2027, unconfirmed) is a stretch.
   Count token types over all parts on the first full download.
 - Whether the private copy of Open Yap 1K (S3 bucket `subtext-openyap-asd`,
   made 2026-11-27) is intact. File names and sizes match the provider's
-  delivery; checksums are unchecked. The provider deletes its own copy on
+  delivery; only part-0001 has passed its checksum (2026-12-12). The provider deletes its own copy on
   26 December 2026. Download with
   `S3_PREFIX=s3://subtext-openyap-asd/open-yap-1k_2026-11-25_flac_4cd3fa4e_ee9b709f`.
 - Whether training only the step-signal layers (`step_path`) can move the
   model at all. The first control run (2026-12-12) left fillers and speaking
   rate unchanged. See `docs/stage4.md`.
-- Voice match (SIM-o) of fine-tuned checkpoints: not scored, because Google
-  Drive refused the speaker-model download. A Hugging Face copy exists but
-  Stephen has not approved using it.
 
 Answered (2026-11-25):
 

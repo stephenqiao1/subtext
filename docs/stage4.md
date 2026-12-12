@@ -66,8 +66,7 @@ far more than the hour a download takes.
 - [x] 1. Control: fine-tune plain F5-TTS on a small slice (about 10 hours of
       clips, one part of 79), nothing added. Check the baseline score has not
       collapsed and listen: does it start producing fillers by itself?
-      Ran 2026-12-12, result below. Still open: voice match was not scored,
-      and Stephen has not listened yet.
+      Ran 2026-12-12, result below. Still open: Stephen has not listened yet.
 - [ ] 2. Add the slow code (one per clip) and fine-tune on the same slice.
 - [ ] 3. Gate: same text and voice sample, swap the slow code. Does the feel
       change? If yes, go to the fast code. If no, fix or shrink the question.
@@ -88,19 +87,22 @@ from our own bucket. One rented RTX 3090, F5-TTS at commit 600e5fd.
 Check A, word errors on the same 200 LibriSpeech-PC utterances as the
 baseline (lower is better):
 
-| Checkpoint (updates) | Word error rate |
-| --- | --- |
-| Before fine-tuning | 2.27% (2.26% on 2026-11-25) |
-| 1,704 | 2.42% |
-| 3,408 | 2.48% |
-| 5,112 | 2.61% |
-| 6,816 | 2.52% |
-| 8,520 (final) | 2.48% |
+| Checkpoint (updates) | Word error rate | Voice match (SIM-o) |
+| --- | --- | --- |
+| Before fine-tuning | 2.27% (2.26% on 2026-11-25) | 0.675 (0.675 on 2026-11-25) |
+| 1,704 | 2.42% | 0.678 |
+| 3,408 | 2.48% | 0.673 |
+| 5,112 | 2.61% | 0.670 |
+| 6,816 | 2.52% | 0.667 |
+| 8,520 (final) | 2.48% | 0.667 |
 
-Not collapsed. Every checkpoint is a little worse than before, by 0.15 to
-0.34 points. One seed and 200 utterances, so the size of the rise is rough.
-Voice match (SIM-o) was **not scored**: Google Drive refused the download of
-its speaker model all session ("too many users").
+Not collapsed. Word errors are a little worse at every checkpoint, by 0.15
+to 0.34 points, and voice match drifts down by 0.008 over the run. One seed
+and 200 utterances, so the sizes are rough.
+
+The speaker model behind voice match came from a Hugging Face copy, because
+Google Drive refused the download all session. The copy gives the released
+model 0.675, the same as the Google Drive file did on 2026-11-25.
 
 Check B, fillers per minute in 279 held-out scripts that contain no fillers
 (about 41 minutes of audio per model):

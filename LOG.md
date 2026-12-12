@@ -185,3 +185,15 @@ Not done: voice match; listening (Stephen); no second seed.
 Next: Stephen listens to `data/step1_control/step1_listen/`. Then decide:
 widen the train set or raise the learning rate, and rerun step 1 before
 step 2.
+
+## 2026-12-12 (later): voice match for step 1
+Ran: on the same rented machine, `run_eval.sh subset` with voice match only,
+on the released model and the five checkpoints, reusing the clips already
+generated. Speaker model from the Hugging Face copy (Stephen approved).
+Result: 0.675 before; 0.678, 0.673, 0.670, 0.667, 0.667 at updates 1,704 to
+8,520. The released model's 0.675 equals the 2026-11-25 score, so the copy
+behaves like the original file.
+Think: a small steady drift down, alongside the small rise in word errors.
+Not a collapse. Step 1's picture is unchanged: intact, no measured movement
+toward conversation.
+Next: unchanged. Stephen listens, then decide how to rerun step 1.

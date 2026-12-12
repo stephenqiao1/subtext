@@ -103,7 +103,12 @@ Interspeech 2027 (reported deadline 9 February 2027, unconfirmed) is a stretch.
   delivery; checksums are unchecked. The provider deletes its own copy on
   26 December 2026. Download with
   `S3_PREFIX=s3://subtext-openyap-asd/open-yap-1k_2026-11-25_flac_4cd3fa4e_ee9b709f`.
-- Fine-tuning F5-TTS has not been tried.
+- Whether training only the step-signal layers (`step_path`) can move the
+  model at all. The first control run (2026-12-12) left fillers and speaking
+  rate unchanged. See `docs/stage4.md`.
+- Voice match (SIM-o) of fine-tuned checkpoints: not scored, because Google
+  Drive refused the speaker-model download. A Hugging Face copy exists but
+  Stephen has not approved using it.
 
 Answered (2026-11-25):
 
@@ -123,6 +128,13 @@ Answered (2026-11-25):
   `scripts/prep_open_yap.py`. See `docs/stage4.md`.
 - Fillers are written in the plain transcripts. `prep_open_yap.py` strips
   them from the text; their positions go to `answer_key.jsonl`, scoring only.
+
+- F5-TTS must sit at commit 600e5fd on every machine. `setup_env.sh` now
+  checks it out; before 2026-12-12 it cloned the fork's newest code, which
+  differs in inference and training details.
+- Fine-tuning uses `scripts/finetune_frozen.py`, not F5-TTS's own script. It
+  freezes layers and resets the weight-averaging counter (the released
+  checkpoint's counter makes the averaged weights almost stop moving).
 
 ## Renting GPUs
 

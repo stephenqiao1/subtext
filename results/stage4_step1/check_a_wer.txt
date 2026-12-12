@@ -1,0 +1,6 @@
+update 1250000 WER: 0.02274
+update 1704 WER: 0.02417
+update 3408 WER: 0.0248
+update 5112 WER: 0.0261
+update 6816 WER: 0.02521
+update 8520 WER: 0.02479

@@ -140,3 +140,48 @@ the full 148 GiB is not needed yet. Left open: whether laughs or breaths are
 marked anywhere, and whether our S3 copy matches the checksums. After
 26 December a bad file can no longer be re-copied from the provider.
 Next: stage 4 step 1, control fine-tune of plain F5-TTS on one part.
+
+## 2026-12-12 (later): stage 4 step 1, control fine-tune
+Ran: on a rented vast.ai RTX 3090 (Estonia, $0.26 an hour), F5-TTS at
+600e5fd. `baseline/run.sh subset` (setup and test clip ran; scoring stopped,
+see below), `fetch_open_yap.sh` for part-0001 from our own bucket,
+`prep_open_yap.py`, `split_open_yap.py`, F5-TTS's `prepare_csv_wavs.py`,
+`finetune_frozen.py` (train set `step_path`, 20 passes, 8,520 updates, 81
+minutes), `run_eval.sh subset` with word errors only on the released model
+and on five checkpoints, `check_b.py` on real speech, the original model and
+the fine-tuned model.
+Result:
+- data: part-0001 passed its checksum from our bucket. 5,788 clips, 12.66 h.
+  Train 5,336 clips / 11.50 h / 31 speakers; held out 452 clips / 1.16 h /
+  4 speakers, none shared.
+- Check A, word errors on the 200-utterance subset: 2.27% before; 2.42%,
+  2.48%, 2.61%, 2.52%, 2.48% at updates 1,704 to 8,520. Voice match not
+  scored.
+- Check B, fillers per minute over 279 held-out scripts: real speech 1.06,
+  original F5-TTS 0.24, fine-tuned 0.24. Counted by a speech recogniser, not
+  by ear.
+- training loss flat (0.689 first pass, 0.66 to 0.69 after). Trained layers
+  moved 3.5%; frozen weights moved 0.
+Problems along the way:
+- the first machine (California) downloaded at 1 to 2 MB/s; destroyed within
+  minutes and replaced.
+- `setup_env.sh` cloned the fork's newest code (e37d184), not the pinned
+  600e5fd. Caught from the saved settings two minutes into training; switched
+  to 600e5fd, redid data preparation, restarted. Setup now pins the commit.
+- Google Drive refused the speaker-model download (quota) from the machine
+  and from the Mac, so no voice-match score. Two Hugging Face copies with the
+  same fingerprint exist; not used, pending Stephen's decision.
+- the released checkpoint marks its averaged weights as 1,250,000 updates
+  old, so a short fine-tune would barely move them. `finetune_frozen.py`
+  resets that counter. This differs from F5-TTS's own fine-tune script.
+Think: not damaged, and no measured movement toward conversation. Either the
+train set is too narrow (its layers act the same on every frame) or the
+learning rate or run length is too small. The filler counter disagrees with
+the dataset's marks on real speech (29 clips against 9), so its numbers need
+an ear check before they are trusted. The held-out speakers rarely use
+fillers by the dataset's marks (24 in 69 minutes), which makes this check
+weak even when it works.
+Not done: voice match; listening (Stephen); no second seed.
+Next: Stephen listens to `data/step1_control/step1_listen/`. Then decide:
+widen the train set or raise the learning rate, and rerun step 1 before
+step 2.

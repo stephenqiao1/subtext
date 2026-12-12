@@ -1,0 +1,10 @@
+{
+ "what": "/workspace/checkb/gen_base",
+ "clips": 279,
+ "minutes": 40.98,
+ "hesitations": 10,
+ "backchannels": 0,
+ "fillers_per_minute": 0.244,
+ "hesitations_per_minute": 0.244,
+ "counted_by": "faster-whisper large-v3 with a filler-showing prompt, whole-word match"
+}

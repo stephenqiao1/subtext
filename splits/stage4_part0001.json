@@ -1,0 +1,42 @@
+{
+  "dataset": "Open Yap 1K",
+  "part": "0001",
+  "test_conversations": [
+    "conv_b78b7eeb819e",
+    "conv_fbc08ed87ede"
+  ],
+  "train_conversations": [
+    "conv_08f584ab3891",
+    "conv_09cce813ee54",
+    "conv_0c87d35b5c5c",
+    "conv_1352d4cadfcd",
+    "conv_161de8e77466",
+    "conv_18dff41df3e6",
+    "conv_48f85f9f37a9",
+    "conv_59915fd0d017",
+    "conv_60508be19f4a",
+    "conv_6a53d6ba1402",
+    "conv_a0ed8e966727",
+    "conv_c59a024858a4",
+    "conv_d00a3fd05f88",
+    "conv_d65ed16a6092",
+    "conv_ec9294d180a2",
+    "conv_ecedcf4e2a2a",
+    "conv_f59e0bdd3ba6",
+    "conv_fb764d533dc8",
+    "conv_fec3e31ba90f"
+  ],
+  "stats": {
+    "train": {
+      "conversations": 19,
+      "clips": 5336,
+      "hours": 11.5
+    },
+    "test": {
+      "conversations": 2,
+      "clips": 452,
+      "hours": 1.16
+    }
+  },
+  "rule": "no held-out speaker appears in training (checked when the split was made)"
+}

@@ -1,0 +1,12 @@
+{
+ "what": "real held-out speech",
+ "clips": 279,
+ "minutes": 39.64,
+ "hesitations": 33,
+ "backchannels": 9,
+ "fillers_per_minute": 1.06,
+ "hesitations_per_minute": 0.833,
+ "counted_by": "faster-whisper large-v3 with a filler-showing prompt, whole-word match",
+ "dataset_marks": 13,
+ "dataset_marks_per_minute": 0.328
+}

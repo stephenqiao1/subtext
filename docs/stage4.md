@@ -1,6 +1,6 @@
 # Stage 4: tiny experiment
 
-Not started. Step 0 skipped; step 1 is next. This page lists what is ready, what is still open, and a proposed
+Step 1 (control run) ran on 2026-12-12; result below. Step 0 was skipped. This page lists what is ready, what is still open, and a proposed
 first run. The proposal is Claude's; Stephen has not signed it off.
 
 ## The picture
@@ -33,7 +33,7 @@ far more than the hour a download takes.
 | F5-TTS fork | `stephenqiao1/F5-TTS`, pinned at commit 600e5fd. |
 | `scripts/fetch_open_yap.sh` | Tested on the Mac: links made, smallest part downloaded with no AWS keys, checked and unpacked. Not yet run on a rented machine or on all 79 parts. |
 | `scripts/prep_open_yap.py` | Tested on the Mac on 2 conversations: 764 clips, 1.8 hours. F5-TTS's `prepare_csv_wavs.py` accepted the output. Not yet run on the full set. |
-| Fine-tuning | Not tried at all. |
+| Fine-tuning | Run once (step 1). `scripts/finetune_frozen.py`, `scripts/split_open_yap.py`, `scripts/check_b.py`. |
 
 ## Open, in order of urgency
 
@@ -63,12 +63,84 @@ far more than the hour a download takes.
       breaths are marked anywhere (open point 2; matters when the fast code
       starts, not for the slow code), and whether our copy matches the
       checksums (open point 1). Each part downloaded later is still checked.
-- [ ] 1. **Next.** Control: fine-tune plain F5-TTS on a small slice (about 10
-      hours of clips, which is one part of 79: `PARTS="0001"`), nothing added. Check the baseline score has not collapsed and
-      listen: does it start producing fillers by itself?
+- [x] 1. Control: fine-tune plain F5-TTS on a small slice (about 10 hours of
+      clips, one part of 79), nothing added. Check the baseline score has not
+      collapsed and listen: does it start producing fillers by itself?
+      Ran 2026-12-12, result below. Still open: voice match was not scored,
+      and Stephen has not listened yet.
 - [ ] 2. Add the slow code (one per clip) and fine-tune on the same slice.
 - [ ] 3. Gate: same text and voice sample, swap the slow code. Does the feel
       change? If yes, go to the fast code. If no, fix or shrink the question.
+
+## Step 1 result (2026-12-12)
+
+What ran: `scripts/finetune_frozen.py`, train set `step_path`, on part-0001
+from our own bucket. One rented RTX 3090, F5-TTS at commit 600e5fd.
+
+| Setting | Value |
+| --- | --- |
+| Training data | 19 conversations, 5,336 clips, 11.50 h, 31 speakers |
+| Held out | `conv_b78b7eeb819e`, `conv_fbc08ed87ede`: 452 clips, 1.16 h, 4 speakers, none in training. Saved in `splits/stage4_part0001.json` |
+| Trained layers | step embedding, adaptive norm in all 22 blocks, final norm: 142.0M of 337.1M (42%) |
+| Run | 20 passes = 8,520 updates, learning rate 1e-5, 200 warm-up updates, 9,600 frames per batch, 81 minutes |
+| Exact settings | `results/stage4_step1/config.json` |
+
+Check A, word errors on the same 200 LibriSpeech-PC utterances as the
+baseline (lower is better):
+
+| Checkpoint (updates) | Word error rate |
+| --- | --- |
+| Before fine-tuning | 2.27% (2.26% on 2026-11-25) |
+| 1,704 | 2.42% |
+| 3,408 | 2.48% |
+| 5,112 | 2.61% |
+| 6,816 | 2.52% |
+| 8,520 (final) | 2.48% |
+
+Not collapsed. Every checkpoint is a little worse than before, by 0.15 to
+0.34 points. One seed and 200 utterances, so the size of the rise is rough.
+Voice match (SIM-o) was **not scored**: Google Drive refused the download of
+its speaker model all session ("too many users").
+
+Check B, fillers per minute in 279 held-out scripts that contain no fillers
+(about 41 minutes of audio per model):
+
+| Audio | Fillers counted | Per minute |
+| --- | --- | --- |
+| Real held-out speech, same 279 clips | 42 | 1.06 |
+| Original F5-TTS | 10 | 0.24 |
+| Fine-tuned (8,520 updates) | 10 | 0.24 |
+
+No change. The two models' fillers fall in different clips (only 2 shared),
+so the equal totals are a coincidence, not the same audio. Speaking rate did
+not move either (2.92 and 2.93 words per second; real speech 3.11).
+
+How fillers were counted: faster-whisper large-v3 transcribed each clip with
+a prompt that shows fillers written out, then whole-word matches of "uh",
+"um", "hmm", "mhmm", "uh-huh" and similar were counted
+(`scripts/check_b.py`). **This count is not checked by ear.** On the real
+clips the recogniser found fillers in 29 clips and the dataset marks them in
+9 (8 in common). Either the dataset under-marks or the recogniser
+over-reports; listening to `counted_fillers/` settles it.
+
+Other measurements:
+
+- Training loss barely moved: mean 0.689 in the first pass, 0.66 to 0.69
+  after, with no clear trend (`results/stage4_step1/loss.csv`).
+- The trained layers moved by 3.5% (relative size of the change). No frozen
+  weight changed at all.
+
+What it means: the model was not damaged, and nothing measured shows it
+moving toward conversation. That fits the known risk of this train set (its
+layers act the same on every frame), but it could also be too small a
+learning rate or too short a run. Listening comes first: if the fine-tuned
+clips sound the same as the original, widen the train set or raise the
+learning rate and rerun step 1 before step 2.
+
+To listen (on the Mac, not in git): `data/step1_control/step1_listen/`.
+`first20/` holds the same 20 scripts as `real/`, `original_f5/` and
+`fine_tuned/`, plus the four voice samples. `counted_fillers/` holds every
+clip where the recogniser counted a filler.
 
 ## Rules that apply here
 

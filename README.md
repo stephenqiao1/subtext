@@ -29,7 +29,7 @@ score whether sounds land in sensible places.
 | 1. Pick one question | Done |
 | 2. Read the papers | Done (AI-extracted notes, spot-checked) |
 | 3. Rerun a baseline | Done: 2.13% word error rate, 0.674 SIM-o on LibriSpeech-PC test-clean - see `docs/stage3.md` |
-| 4. Tiny experiment | **Next.** Data tools ready - see `docs/stage4.md` |
+| 4. Tiny experiment | **In progress.** Step 1 (control fine-tune) ran: word errors 2.27% to 2.48%, no change in fillers - see `docs/stage4.md` |
 | 5. Scale it up | Not started |
 | 6. Write and share | Not started |
 
@@ -41,7 +41,9 @@ docs/stage3.md    checklist for getting the baseline running
 docs/stage4.md    what is ready and open for the first experiment
 docs/data.md      datasets, access and licence rules
 notes/papers.md   notes on the ten core papers
-scripts/          setup, smoke-test and evaluation scripts
+scripts/          setup, data, fine-tuning and evaluation scripts
+splits/           saved train/test splits (conversation ids only)
+results/          small result files from runs (numbers and settings, no audio)
 baseline/         one command to rerun the baseline, with instructions
 src/subtext/      project code (empty until stage 4)
 external/         F5-TTS checkout (not in git)

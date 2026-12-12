@@ -1,0 +1,40 @@
+{
+  "dataset_name": "openyap_p0001",
+  "run_name": "step1_control",
+  "train_set": "step_path",
+  "epochs": 20,
+  "learning_rate": 1e-05,
+  "warmup_updates": 200,
+  "batch_frames": 9600,
+  "max_samples": 32,
+  "save_per_updates": 1704,
+  "max_grad_norm": 1.0,
+  "num_workers": 8,
+  "seed": 0,
+  "count_only": false,
+  "base_checkpoint": "hf://SWivid/F5-TTS/F5TTS_v1_Base/model_1250000.safetensors",
+  "ema_counter_reset": true,
+  "mixed_precision": "fp16",
+  "optimizer": "AdamW (F5-TTS trainer default)",
+  "schedule": "linear warm-up, then linear decay to zero over the run (F5-TTS trainer default)",
+  "parameters_trained": 141959168,
+  "parameters_frozen": 195137636,
+  "trained_groups": {
+    "time_embed": 1312768,
+    "blocks.attn_norm": 138547200,
+    "norm_out": 2099200
+  },
+  "model_cfg": {
+    "dim": 1024,
+    "depth": 22,
+    "heads": 16,
+    "ff_mult": 2,
+    "text_dim": 512,
+    "conv_layers": 4
+  },
+  "f5_tts_commit": "600e5fdfbf319f84735557aca80a7aaf60d487e6",
+  "subtext_commit": "f1d9b162524f8e6660e69800410bf82278305ea2",
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "started": "2026-12-12T18:24:20+0000"
+}

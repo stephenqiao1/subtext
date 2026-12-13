@@ -196,6 +196,41 @@ Reading:
   `counted_fillers/fine_tuned_lr5e5/` under
   `data/step1_control/step1_listen/`.
 
+## Real-length test (2026-12-13): Check B with each clip at the real clip's length
+
+No training. `check_b.py gen --real-length` gives each generated clip the
+real clip's duration instead of the length F5-TTS works out from character
+counts. Same 279 scripts, voice samples, seed and counting. Files:
+`results/stage4_real_length/`.
+
+| | Real speech | Original | Step 1 (1e-5) | Step 1b (5e-5) |
+|---|---|---|---|---|
+| Fillers, default length | 42 | 10 | 10 | 10 |
+| Fillers, real length | 42 | 18 | 15 | 19 |
+| Clips with a filler, real length | 29 | 10 | 12 | 17 |
+| Of those, clips where the real clip has one too | | 2 | 1 | 5 |
+| Words per second, real length | 3.11 | 3.02 | 3.03 | 3.04 |
+
+Reading:
+
+- Length matters: every model makes more fillers (10 to 15-19) once clips
+  have the real length. The default length rule was hiding some.
+- Fine-tuning still shows no clear gain: 18, 15, 19 are within what chance
+  could give at these small counts. One seed each.
+- A hint, no more: step 1b spreads its fillers over more clips (17 against
+  10) and 5 of them are clips where the real speaker also used one (chance
+  would give about 2). Too few to claim.
+- All models are still under half of real speech (42).
+- The guess that fillers need spare time was only partly right. Real fillers
+  sit mostly in clips that are shorter than the default length (22 of 42 in
+  the tightest third), not in the roomy ones.
+- Not listened to. Clips on the Mac:
+  `data/step1_control/real_length_listen/` (`first20/` and
+  `counted_fillers/`, three models each).
+
+From here on, Check B should use real length: it removes one way the test
+differs from real speech.
+
 ## Rules that apply here
 
 - Audio, clips, links files and checkpoints stay out of git (`data/`,

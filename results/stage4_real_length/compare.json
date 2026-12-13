@@ -1,0 +1,73 @@
+{
+ "clips_with_filler": {
+  "real": 29,
+  "base": 10,
+  "step1": 10,
+  "step1b": 10,
+  "rl_base": 10,
+  "rl_step1": 12,
+  "rl_step1b": 17
+ },
+ "fillers": {
+  "real": 42,
+  "base": 10,
+  "step1": 10,
+  "step1b": 10,
+  "rl_base": 18,
+  "rl_step1": 15,
+  "rl_step1b": 19
+ },
+ "words_per_second": {
+  "real": 3.107,
+  "base": 2.921,
+  "step1": 2.932,
+  "step1b": 2.934,
+  "rl_base": 3.015,
+  "rl_step1": 3.034,
+  "rl_step1b": 3.043
+ },
+ "seconds": {
+  "real": 2378,
+  "base": 2459,
+  "step1": 2459,
+  "step1b": 2459,
+  "rl_base": 2376,
+  "rl_step1": 2376,
+  "rl_step1b": 2376
+ },
+ "by_slack_third": {
+  "real": [
+   22,
+   8,
+   12
+  ],
+  "rl_base": [
+   2,
+   12,
+   4
+  ],
+  "rl_step1": [
+   3,
+   7,
+   5
+  ],
+  "rl_step1b": [
+   6,
+   8,
+   5
+  ],
+  "base": [
+   4,
+   5,
+   1
+  ]
+ },
+ "overlap_with_real": {
+  "real": 29,
+  "rl_base": 2,
+  "rl_step1": 1,
+  "rl_step1b": 5,
+  "base": 0
+ },
+ "rl_overlap_all_three": 3
+}

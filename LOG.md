@@ -236,3 +236,20 @@ more than the model.
 Next: Stephen listens to the 5e-5 clips. Then decide: step 2, or first
 change Check B so length is not fixed by the script (for example give each
 clip the real clip's length).
+
+## 2026-12-13: real-length test for Check B
+Ran: added `--real-length` to `check_b.py gen` (each clip gets the real
+clip's duration). Tested on 4 clips (lengths match to 0.02 s), then all 279
+held-out scripts for the original model, step 1 and step 1b, and counted
+fillers as before. No training.
+Result: fillers 18 / 15 / 19 (was 10 / 10 / 10 at the default length); real
+speech 42. Clips with a filler 10 / 12 / 17. Overlap with real filler clips
+2 / 1 / 5. Words per second about 3.03 (real 3.11).
+Think: the default length rule was hiding some fillers, so Check B should
+use real length from now on. Fine-tuning still shows no clear effect on the
+count; step 1b's wider spread and overlap with real clips is a hint only.
+My guess that fillers need spare time was partly wrong: real fillers sit
+mostly in clips shorter than the default length.
+Next: Stephen listens to the 5e-5 clips and the real-length clips. Then
+step 2 (slow code) with Check B at real length; which learning rate to
+carry into step 2 is Stephen's call.

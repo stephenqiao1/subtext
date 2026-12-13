@@ -110,9 +110,10 @@ Interspeech 2027 (reported deadline 9 February 2027, unconfirmed) is a stretch.
   placement scoring, so this needs a proper check.
 - Whether training only the step-signal layers (`step_path`) can move the
   model at all. Two control runs (2026-12-12, learning rates 1e-5 and 5e-5)
-  left fillers and speaking rate unchanged. But F5-TTS fixes each clip's
-  length from character counts before generating, so that check leaves
-  little room for either to change. See `docs/stage4.md`.
+  showed no clear change in fillers, also when each clip was given the real
+  clip's length (2026-12-13; that raised every model from 10 to 15-19
+  fillers against 42 in real speech). Use `check_b.py gen --real-length`
+  from now on. See `docs/stage4.md`.
 
 Answered (2026-11-25):
 

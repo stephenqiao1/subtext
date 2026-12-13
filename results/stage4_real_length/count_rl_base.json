@@ -1,0 +1,10 @@
+{
+ "what": "/workspace/checkb/rl_base",
+ "clips": 279,
+ "minutes": 39.6,
+ "hesitations": 18,
+ "backchannels": 0,
+ "fillers_per_minute": 0.455,
+ "hesitations_per_minute": 0.455,
+ "counted_by": "faster-whisper large-v3 with a filler-showing prompt, whole-word match"
+}

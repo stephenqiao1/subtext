@@ -98,6 +98,7 @@ def cmd_pick(args):
 def cmd_gen(args):
     import soundfile as sf
     from f5_tts.api import F5TTS
+    from f5_tts.infer.utils_infer import preprocess_ref_audio_text
 
     items = json.load(open(args.items))[: args.limit] if args.limit else json.load(open(args.items))
     out = Path(args.out)
@@ -108,7 +109,15 @@ def cmd_gen(args):
         dst = out / f"{it['id']}.wav"
         if dst.exists():
             continue
-        wav, sr, _ = tts.infer(it["ref_wav"], it["ref_text"], it["gen_text"], show_info=quiet, progress=None, seed=args.seed)
+        fix = None
+        if args.real_length:
+            # F5-TTS otherwise sets the clip length from character counts. Give it the real
+            # clip's length instead: voice sample (as F5-TTS trims it) plus the real duration.
+            ref_file, _ = preprocess_ref_audio_text(it["ref_wav"], it["ref_text"], show_info=quiet)
+            fix = sf.info(ref_file).duration + it["real_sec"]
+        wav, sr, _ = tts.infer(
+            it["ref_wav"], it["ref_text"], it["gen_text"], show_info=quiet, progress=None, seed=args.seed, fix_duration=fix
+        )
         sf.write(dst, wav, sr)
         if (i + 1) % 25 == 0:
             print(f"{i + 1}/{len(items)}", flush=True)
@@ -164,6 +173,7 @@ def main():
     p.add_argument("--items", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--ckpt", default=None)
+    p.add_argument("--real-length", action="store_true", help="make each clip as long as the real clip")
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--seed", type=int, default=0)
     p = sub.add_parser("count")
